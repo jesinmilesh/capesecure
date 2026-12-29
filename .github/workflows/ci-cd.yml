@@ -27,7 +27,7 @@ jobs:
         run: |
           echo "Checking JavaScript syntax and asset integrity across all modules..."
           node scripts/validate.js
-          node -c api/send-sms.js
+          node -c api/index.js
           node -c backend/server.js
           node -c backend/models/db.js
           node -c backend/services/pricingEngine.js
