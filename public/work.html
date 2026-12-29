@@ -19,8 +19,14 @@
   <link rel="stylesheet" href="css/responsive.css?v=1.2">
   <link rel="stylesheet" href="css/animations.css?v=1.2">
   <link rel="stylesheet" href="css/water.css?v=1.2">
+  <!-- Fonts: Manrope, Sora, Inter, Noto Sans Tamil -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Manrope:wght@600;700;800&family=Noto+Sans+Tamil:wght@500;600&family=Sora:wght@600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/horizon.css?v=2.0">
 </head>
 <body>
+  <div class="horizon-ambient-wash" aria-hidden="true"></div>
 
   <!-- Living Ocean Simulation Canvas -->
   <canvas id="waterCanvas" aria-hidden="true"></canvas>
@@ -483,7 +489,10 @@
   </div>
 
   <!-- Footer -->
-  <footer class="footer">
+  <footer class="footer horizon-section-bg">
+    <div class="horizon-bg-layer" style="background-image:url('assets/backgrounds/kanyakumari-midnight-footer.jpg');" aria-hidden="true"></div>
+    <div class="footer-stars" aria-hidden="true"></div>
+    <div class="horizon-bg-overlay" aria-hidden="true"></div>
     <div class="container">
       <div class="footer-grid">
         <div class="footer-brand-col">
@@ -540,7 +549,7 @@
 
       <div class="footer-bottom">
         <span>&copy; <span data-config="year">2026</span> Cape Secure Solutions. All rights reserved.</span>
-        <span>Built with care by Cape Secure Solutions</span>
+        <span>Built with care in Kanyakumari, Tamil Nadu, India.</span>
       </div>
     </div>
   </footer>
@@ -555,6 +564,7 @@
     <script src="js/water.js?v=1.2"></script>
   <script src="js/ripple.js?v=1.2"></script>
   <script src="js/main.js?v=1.2"></script>
+  <script src="js/horizon.js?v=2.0"></script>
 </body>
 </html>
 

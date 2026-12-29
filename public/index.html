@@ -124,14 +124,41 @@
   }
   </script>
 
+  <!-- Fonts: Manrope, Sora, Inter, Noto Sans Tamil -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Manrope:wght@600;700;800&family=Noto+Sans+Tamil:wght@500;600&family=Sora:wght@600;700;800&display=swap" rel="stylesheet">
+
+  <!-- Preload Critical Hero Image -->
+  <link rel="preload" as="image" href="assets/images/kanyakumari-hero.jpg">
+
   <!-- Stylesheets -->
   <link rel="stylesheet" href="css/style.css?v=1.2">
   <link rel="stylesheet" href="css/responsive.css?v=1.2">
   <link rel="stylesheet" href="css/animations.css?v=1.2">
   <link rel="stylesheet" href="css/water.css?v=1.2">
+  <link rel="stylesheet" href="css/horizon.css?v=2.0">
 </head>
 
 <body>
+
+  <!-- Optional 1.8s Cinematic Sunrise Intro (Once per session, skippable) -->
+  <div class="kk-intro" id="kkIntro" aria-hidden="true">
+    <div class="kk-intro-sun"></div>
+    <div class="kk-intro-horizon"></div>
+    <svg class="kk-intro-skyline" viewBox="0 0 800 120" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+      <path d="M0 118 H190 L215 104 L245 102 L260 88 L272 88 L276 74 L286 74 L290 88 L308 88 L322 102 L365 108 H410 Q485 68 560 108 H585 L598 92 L606 92 L606 42 L614 34 L622 42 L622 92 L636 92 L646 108 H800 V120 H0 Z" fill="#020B18"/>
+    </svg>
+    <div class="kk-intro-ocean"></div>
+    <div class="kk-intro-brand">
+      <img src="assets/logo/cape-secure-logo.png" alt="" width="68" height="68">
+      <div class="kk-intro-title">CAPE <span>SECURE</span> SOLUTIONS</div>
+    </div>
+    <button type="button" class="kk-intro-skip" aria-label="Skip intro">Skip</button>
+  </div>
+
+  <!-- Continuous Scroll-Driven Ambient Tint -->
+  <div class="horizon-ambient-wash" aria-hidden="true"></div>
 
   <!-- Living Ocean Simulation Canvas -->
   <canvas id="waterCanvas" aria-hidden="true"></canvas>
@@ -205,7 +232,16 @@
       <!-- Kanyakumari Photographic Background -->
       <div class="hero-backdrop" aria-hidden="true">
         <img src="assets/images/kanyakumari-hero.jpg"
-          alt="Kanyakumari Coast, Thiruvalluvar Statue and Three Seas Horizon" class="hero-scene-image">
+          alt="Kanyakumari Coast, Thiruvalluvar Statue and Three Seas Horizon at Sunrise" class="hero-scene-image">
+        <div class="hero-sun-glow"></div>
+        <div class="hero-clouds"></div>
+        <svg class="hero-birds" viewBox="0 0 260 80" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+          <path d="M20 42 Q26 35 32 42 Q38 35 44 42" stroke="#0B1F33" stroke-width="2" stroke-linecap="round"/>
+          <path d="M72 28 Q77 22 82 28 Q87 22 92 28" stroke="#0B1F33" stroke-width="1.8" stroke-linecap="round"/>
+          <path d="M128 36 Q132 31 136 36 Q140 31 144 36" stroke="#0B1F33" stroke-width="1.6" stroke-linecap="round"/>
+          <path d="M175 20 Q179 16 183 20 Q187 16 191 20" stroke="#0B1F33" stroke-width="1.4" stroke-linecap="round"/>
+          <path d="M210 30 Q213 27 216 30 Q219 27 222 30" stroke="#0B1F33" stroke-width="1.3" stroke-linecap="round"/>
+        </svg>
         <div class="hero-vignette"></div>
       </div>
 
@@ -214,6 +250,11 @@
 
           <!-- Left Content -->
           <div class="hero-content reveal reveal-left">
+            <div class="hero-tamil-sig">
+              <span class="tamil-text" lang="ta">கன்னியாகுமரி</span>
+              <span aria-hidden="true">|</span>
+              <span>Kanyakumari, Tamil Nadu, India</span>
+            </div>
             <div class="hero-tag">
               <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
                 stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
@@ -282,12 +323,82 @@
 
         </div>
       </div>
+
+      <!-- Scroll Cue Inspired by Ocean Waves -->
+      <a href="#three-seas" class="hero-scroll-cue" aria-label="Scroll to explore the Three Seas convergence">
+        <span>Explore the Horizon</span>
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M6 9l6 6 6-6"></path>
+        </svg>
+      </a>
+
+      <!-- Organic Wave Horizon Boundary -->
+      <div class="hero-wave-bottom" aria-hidden="true">
+        <svg viewBox="0 0 1440 88" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">
+          <path d="M0 44 C240 90 480 6 720 44 C960 82 1200 10 1440 44 L1440 88 L0 88 Z" fill="#020B18"/>
+        </svg>
+      </div>
     </section>
 
     <!-- ====================================================================
-         2. TRUST STRIP
+         1B. SIGNATURE BRAND ELEMENT — THREE SEAS CONVERGENCE
          ==================================================================== -->
-    <section class="trust-strip" aria-label="Trust Factors">
+    <section class="three-seas-section" id="three-seas" aria-label="Three Seas Convergence into Cybersecurity Shield">
+      <div class="container">
+        <div class="three-seas-stage">
+          <svg class="three-seas-svg" viewBox="0 0 900 260" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Arabian Sea, Indian Ocean, and Bay of Bengal currents converging into the CapeSecure cybersecurity shield">
+            <defs>
+              <linearGradient id="gradArabian" x1="0" y1="0" x2="1" y2="0">
+                <stop offset="0%" stop-color="#0A58CA"/>
+                <stop offset="100%" stop-color="#00D4D8"/>
+              </linearGradient>
+              <linearGradient id="gradIndian" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0%" stop-color="#00F5FF"/>
+                <stop offset="100%" stop-color="#0077B6"/>
+              </linearGradient>
+              <linearGradient id="gradBengal" x1="1" y1="0" x2="0" y2="0">
+                <stop offset="0%" stop-color="#FFB703"/>
+                <stop offset="100%" stop-color="#00D4D8"/>
+              </linearGradient>
+            </defs>
+
+            <!-- Arabian Sea (Left Deep Blue) -->
+            <path class="sea-current-path arabian" d="M30 85 C170 40 280 155 415 135" stroke="url(#gradArabian)"/>
+            <path class="sea-current-path arabian" d="M50 150 C180 205 290 120 412 145" stroke="url(#gradArabian)" opacity="0.55"/>
+
+            <!-- Indian Ocean (Bottom Center Turquoise) -->
+            <path class="sea-current-path indian" d="M450 250 C435 215 465 190 450 175" stroke="url(#gradIndian)"/>
+
+            <!-- Bay of Bengal (Right Golden Cyan) -->
+            <path class="sea-current-path bengal" d="M870 85 C730 40 620 155 485 135" stroke="url(#gradBengal)"/>
+            <path class="sea-current-path bengal" d="M850 150 C720 205 610 120 488 145" stroke="url(#gradBengal)" opacity="0.55"/>
+
+            <!-- Converging Cybersecurity Shield -->
+            <path class="shield-outline-path" d="M450 74 L506 96 V142 C506 177 480 201 450 212 C420 201 394 177 394 142 V96 Z"/>
+
+            <!-- CapeSecure Emblem Inside Shield -->
+            <g class="shield-core-logo">
+              <circle cx="450" cy="140" r="24" fill="rgba(2,11,24,0.85)" stroke="#FFB703" stroke-width="1.5"/>
+              <path d="M442 141 L448 147 L460 133" stroke="#00F5FF" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/>
+            </g>
+          </svg>
+
+          <div class="three-seas-legend">
+            <span class="sea-badge arabian"><i></i>Arabian Sea</span>
+            <span class="sea-badge indian"><i></i>Indian Ocean</span>
+            <span class="sea-badge bengal"><i></i>Bay of Bengal</span>
+          </div>
+          <p class="three-seas-tagline">Where Three Seas Meet, Security Begins.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ====================================================================
+         2. TRUST STRIP — CALM TURQUOISE OCEAN
+         ==================================================================== -->
+    <section class="trust-strip horizon-section-bg" aria-label="Trust Factors">
+      <div class="horizon-bg-layer" style="background-image:url('assets/images/kanyakumari-hero.jpg'); background-position:center 78%; filter:hue-rotate(15deg) saturate(1.15);" aria-hidden="true"></div>
+      <div class="horizon-bg-overlay" aria-hidden="true"></div>
       <div class="container">
         <h2 class="trust-strip-header">BUILT FOR BUSINESSES THAT WANT TO GO DIGITAL.</h2>
         <div class="trust-grid">
@@ -349,7 +460,9 @@
     <!-- ====================================================================
          3. SERVICES SECTION
          ==================================================================== -->
-    <section class="section" id="services">
+    <section class="section horizon-section-bg" id="services">
+      <div class="horizon-bg-layer" style="background-image:url('assets/images/kanyakumari-hero.jpg'); background-position:left 65%; filter:brightness(0.75) saturate(1.1);" aria-hidden="true"></div>
+      <div class="horizon-bg-overlay" aria-hidden="true"></div>
       <div class="container">
         <div class="section-header reveal">
           <span class="section-tag">Services Overview</span>
@@ -620,7 +733,7 @@
     <!-- ====================================================================
          4. KANYAKUMARI BRAND STORY SECTION
          ==================================================================== -->
-    <section class="section brand-story-section" id="story">
+    <section class="section brand-story-section horizon-section-bg" id="story">
       <div class="container">
         <div class="story-grid">
 
@@ -688,6 +801,22 @@
                 </div>
               </div>
             </div>
+
+            <!-- Animated India Map Highlighting Kanyakumari -->
+            <div class="kk-india-map-wrap">
+              <svg class="kk-india-map" viewBox="0 0 100 116" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Stylized map of India highlighting Kanyakumari at the southern tip">
+                <path class="kk-map-outline" d="M36 8 L49 6 L57 18 L66 26 L78 30 L85 38 L74 44 L76 54 L63 62 L58 76 L53 90 L48 100 L43 90 L38 75 L30 62 L24 50 L18 42 L26 32 L32 22 Z"/>
+                <line x1="48" y1="98" x2="26" y2="86" stroke="rgba(0,245,255,0.45)" stroke-width="1" stroke-dasharray="3 3"/>
+                <line x1="48" y1="98" x2="72" y2="84" stroke="rgba(255,183,3,0.45)" stroke-width="1" stroke-dasharray="3 3"/>
+                <line x1="48" y1="98" x2="48" y2="48" stroke="rgba(0,212,216,0.45)" stroke-width="1" stroke-dasharray="3 3"/>
+                <circle class="kk-map-pulse" cx="48" cy="98" r="5" fill="rgba(255,183,3,0.35)"/>
+                <circle cx="48" cy="98" r="3.5" fill="#FFB703" stroke="#020B18" stroke-width="1.2"/>
+              </svg>
+              <div class="kk-map-caption">
+                <h4>Kanyakumari &bull; 8.078&deg; N, 77.555&deg; E</h4>
+                <p>Born at the southern tip of India, connecting coastal businesses to global digital horizons.</p>
+              </div>
+            </div>
           </div>
 
         </div>
@@ -697,12 +826,23 @@
     <!-- ====================================================================
          5. OUR WORK (DEMO PROJECTS)
          ==================================================================== -->
-    <section class="section" id="work">
+    <section class="section horizon-section-bg" id="work">
+      <div class="horizon-bg-layer" style="background-image:url('assets/backgrounds/kanyakumari-midnight-footer.jpg'); background-position:center 60%;" aria-hidden="true"></div>
+      <div class="horizon-bg-overlay" aria-hidden="true"></div>
       <div class="container">
         <div class="section-header reveal">
-          <span class="section-tag">Portfolio Showcase</span>
+          <span class="section-tag">Portfolio Showcase &bull; Glass Bridge Experience</span>
           <h2 class="section-title">SEE WHAT WE CAN BUILD</h2>
-          <p class="section-subtitle">Explore functional demo architectures designed for diverse industries.</p>
+          <p class="section-subtitle">Explore functional demo architectures designed for diverse industries — connected like Kanyakumari’s iconic Glass Bridge.</p>
+        </div>
+
+        <!-- Subtle Glass Bridge Arch Journey Indicator -->
+        <div class="glass-bridge-rail" aria-hidden="true">
+          <svg class="glass-bridge-svg" viewBox="0 0 920 54" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <line x1="20" y1="42" x2="900" y2="42" stroke="rgba(0,212,216,0.28)" stroke-width="2"/>
+            <path class="bridge-arch-path" d="M20 42 Q460 -12 900 42"/>
+            <circle class="bridge-light-dot" cx="460" cy="15" r="5" fill="#FFB703"/>
+          </svg>
         </div>
 
         <!-- Category Filters -->
@@ -869,12 +1009,33 @@
     <!-- ====================================================================
          6. HOW IT WORKS
          ==================================================================== -->
-    <section class="section" id="process">
+    <section class="section horizon-section-bg" id="process">
       <div class="container">
         <div class="section-header reveal">
-          <span class="section-tag">Direct Collaboration</span>
+          <span class="section-tag">Coastal Navigation Journey</span>
           <h2 class="section-title">HOW IT WORKS</h2>
-          <p class="section-subtitle">A transparent, four-step journey from initial concept to live launch.</p>
+          <p class="section-subtitle">A transparent, four-step voyage from initial concept to live launch.</p>
+        </div>
+
+        <!-- Animated Fishing Boat Route (Desktop) -->
+        <div class="coastal-route-wrap" aria-hidden="true">
+          <svg class="coastal-route-svg" viewBox="0 0 1120 82" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path class="coastal-route-line" d="M60 54 C240 16 400 76 560 44 C720 12 880 72 1060 36"/>
+            <path class="coastal-route-progress" d="M60 54 C240 16 400 76 560 44 C720 12 880 72 1060 36"/>
+            <circle cx="60" cy="54" r="6" fill="#00D4D8"/>
+            <circle cx="390" cy="52" r="6" fill="#00D4D8"/>
+            <circle cx="720" cy="36" r="6" fill="#00D4D8"/>
+            <!-- Lighthouse Finish Marker -->
+            <g transform="translate(1060, 20)">
+              <rect x="-4" y="4" width="8" height="16" rx="1" fill="#F8F5EE"/>
+              <circle cx="0" cy="2" r="4" fill="#FFB703"/>
+            </g>
+            <!-- Sailing Fishing Boat -->
+            <g class="coastal-boat" transform="translate(60, 44)">
+              <path d="M-12 6 L12 6 L8 12 L-8 12 Z" fill="#FFB703"/>
+              <path d="M-1 6 L-1 -7 L9 4 Z" fill="#F8F5EE"/>
+            </g>
+          </svg>
         </div>
 
         <div class="workflow-grid">
@@ -914,7 +1075,10 @@
     <!-- ====================================================================
          7. SECURITY SECTION
          ==================================================================== -->
-    <section class="section security-section" id="security">
+    <section class="section security-section horizon-section-bg" id="security">
+      <div class="horizon-bg-layer" style="background-image:url('assets/backgrounds/kanyakumari-midnight-footer.jpg'); background-position:left bottom;" aria-hidden="true"></div>
+      <div class="horizon-bg-overlay" aria-hidden="true"></div>
+      <div class="lighthouse-beam-layer" aria-hidden="true"></div>
       <div class="container">
         <div class="security-grid">
 
@@ -1030,7 +1194,9 @@
     <!-- ====================================================================
          8. PRICING SECTION
          ==================================================================== -->
-    <section class="section" id="pricing">
+    <section class="section horizon-section-bg" id="pricing">
+      <div class="horizon-bg-layer" style="background-image:url('assets/images/kanyakumari-heritage.jpg'); background-position:center 38%; filter:saturate(1.22);" aria-hidden="true"></div>
+      <div class="horizon-bg-overlay" aria-hidden="true"></div>
       <div class="container">
         <div class="section-header reveal">
           <span class="section-tag gold">Clear Value</span>
@@ -1191,7 +1357,7 @@
     <!-- ====================================================================
          9. ABOUT SECTION (Two Developers Team)
          ==================================================================== -->
-    <section class="section" id="about">
+    <section class="section horizon-section-bg" id="about">
       <div class="container">
         <div class="section-header reveal">
           <span class="section-tag">Team Story</span>
@@ -1200,6 +1366,13 @@
             CapeSecure is a two-person technology team focused on helping local businesses establish a professional
             online presence through modern websites and digital solutions.
           </p>
+          <div class="about-compass-badge">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+              <circle cx="12" cy="12" r="10"></circle>
+              <polygon points="16.24 7.76 14.12 14.12 7.76 16.24 9.88 9.88 16.24 7.76"></polygon>
+            </svg>
+            <span>Proudly Built in Kanyakumari, Tamil Nadu</span>
+          </div>
         </div>
 
         <div class="about-grid">
@@ -1302,7 +1475,7 @@
     <!-- ====================================================================
          10. FAQ SECTION
          ==================================================================== -->
-    <section class="section" id="faq">
+    <section class="section horizon-section-bg" id="faq">
       <div class="container">
         <div class="section-header reveal">
           <span class="section-tag">Got Questions?</span>
@@ -1420,11 +1593,14 @@
     <!-- ====================================================================
          11. FINAL CALL TO ACTION (CTA)
          ==================================================================== -->
-    <section class="cta-section">
+    <section class="cta-section horizon-section-bg" id="contact">
+      <div class="horizon-bg-layer" style="background-image:url('assets/backgrounds/kanyakumari-midnight-footer.jpg'); background-position:center center;" aria-hidden="true"></div>
+      <div class="horizon-bg-overlay" aria-hidden="true"></div>
       <div class="container">
         <div class="cta-box reveal">
-          <h2 class="cta-title">YOUR BUSINESS DESERVES<br><span class="text-cyan">A BETTER WEBSITE.</span></h2>
-          <p class="cta-subtitle">Let's create something professional, fast and built around your customers.</p>
+          <span class="section-tag gold" style="margin-bottom: 1rem;">Moonlit Kanyakumari Horizon</span>
+          <h2 class="cta-title">LET'S BUILD YOUR<br><span class="text-cyan">DIGITAL HORIZON.</span></h2>
+          <p class="cta-subtitle">From Kanyakumari to wherever your business takes you.</p>
           <div class="cta-buttons">
             <button type="button" class="btn btn-primary btn-lg sweep-hover" data-open-quote>
               <span>Get a Free Quote</span>
@@ -1447,7 +1623,10 @@
   <!-- ======================================================================
        FOOTER
        ====================================================================== -->
-  <footer class="footer">
+  <footer class="footer horizon-section-bg">
+    <div class="horizon-bg-layer" style="background-image:url('assets/backgrounds/kanyakumari-midnight-footer.jpg');" aria-hidden="true"></div>
+    <div class="footer-stars" aria-hidden="true"></div>
+    <div class="horizon-bg-overlay" aria-hidden="true"></div>
     <div class="container">
       <div class="footer-grid">
 
@@ -1537,7 +1716,7 @@
           <span>&copy; <span data-config="year">2026</span> Cape Secure Solutions. All rights reserved.</span>
         </div>
         <div>
-          <span>Built with care by Cape Secure Solutions</span>
+          <span>Built with care in Kanyakumari, Tamil Nadu, India.</span>
         </div>
       </div>
     </div>
@@ -1846,6 +2025,7 @@
   <script src="js/water.js?v=1.2"></script>
   <script src="js/ripple.js?v=1.2"></script>
   <script src="js/main.js?v=1.2"></script>
+  <script src="js/horizon.js?v=2.0"></script>
 </body>
 
 </html>

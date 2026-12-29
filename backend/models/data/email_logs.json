@@ -1,5 +1,27 @@
 [
   {
+    "id": "EML-1798543177032-1zu9",
+    "timestamp": "2026-12-29T11:19:37.032Z",
+    "template": "BREVO_TRANSACTIONAL",
+    "recipient": "verify@capesecure.test",
+    "subject": "Order Confirmation: CSS-ORD-2026-000036 - Cape Secure Solutions",
+    "status": "FAILED",
+    "details": {
+      "error": "fetch failed"
+    }
+  },
+  {
+    "id": "EML-1798543177020-q4th",
+    "timestamp": "2026-12-29T11:19:37.020Z",
+    "template": "BREVO_TRANSACTIONAL",
+    "recipient": "capesecuresolutions@gmail.com",
+    "subject": "[LEAD] CSS-ORD-2026-000036 - Verification Client (business)",
+    "status": "FAILED",
+    "details": {
+      "error": "fetch failed"
+    }
+  },
+  {
     "id": "EML-1792576480651-lv4o",
     "timestamp": "2026-10-21T09:54:40.651Z",
     "template": "BREVO_TRANSACTIONAL",

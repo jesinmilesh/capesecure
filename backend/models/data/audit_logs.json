@@ -1,5 +1,62 @@
 [
   {
+    "id": "AUD-1798543177525-vg3m",
+    "timestamp": "2026-12-29T11:19:37.525Z",
+    "action": "ADMIN_LOGOUT",
+    "entityId": "AUTH",
+    "actor": "admin",
+    "details": {
+      "ip": "::ffff:127.0.0.1"
+    }
+  },
+  {
+    "id": "AUD-1798543177446-lxxg",
+    "timestamp": "2026-12-29T11:19:37.446Z",
+    "action": "ADMIN_LOGIN_SUCCESS",
+    "entityId": "AUTH",
+    "actor": "admin@capesecure.com",
+    "details": {
+      "email": "admin@capesecure.com",
+      "ip": "::ffff:127.0.0.1"
+    }
+  },
+  {
+    "id": "AUD-1798543177192-w2l1",
+    "timestamp": "2026-12-29T11:19:37.192Z",
+    "action": "ADMIN_LOGIN_FAILED",
+    "entityId": "AUTH",
+    "actor": "system",
+    "details": {
+      "email": "admin@capesecure.com",
+      "ip": "::ffff:127.0.0.1",
+      "reason": "Invalid credentials."
+    }
+  },
+  {
+    "id": "AUD-1798543176767-18kg",
+    "timestamp": "2026-12-29T11:19:36.767Z",
+    "action": "ENQUIRY_CREATED",
+    "entityId": "CSS-ENQ-2026-000020",
+    "actor": "public_user",
+    "details": {
+      "customerName": "Verification Client",
+      "businessName": "",
+      "selectedPackage": "business",
+      "orderId": "CSS-ORD-2026-000036"
+    }
+  },
+  {
+    "id": "AUD-1798543176755-jyq3",
+    "timestamp": "2026-12-29T11:19:36.756Z",
+    "action": "ORDER_CREATED",
+    "entityId": "CSS-ORD-2026-000036",
+    "actor": "system",
+    "details": {
+      "customer": "Verification Client",
+      "total": 8997
+    }
+  },
+  {
     "id": "AUD-1792576477128-421v",
     "timestamp": "2026-10-21T09:54:37.128Z",
     "action": "INVOICE_GENERATED",

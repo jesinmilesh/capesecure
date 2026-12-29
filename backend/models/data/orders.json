@@ -1,5 +1,74 @@
 [
   {
+    "orderId": "CSS-ORD-2026-000036",
+    "accessToken": "488fabe1b0d19357bdcb38f20ef6becd57e5",
+    "enquiryId": "CSS-ENQ-2026-000020",
+    "status": "enquiry",
+    "createdAt": "2026-12-29T11:19:36.745Z",
+    "updatedAt": "2026-12-29T11:19:36.746Z",
+    "customer": {
+      "name": "Verification Client",
+      "businessName": "",
+      "email": "verify@capesecure.test",
+      "phone": "+91 94444 00000",
+      "whatsapp": "+91 94444 00000",
+      "businessType": "Standard",
+      "address": "",
+      "city": "Kanyakumari",
+      "state": "Tamil Nadu",
+      "country": "India",
+      "pincode": ""
+    },
+    "project": {
+      "package": "business",
+      "requirements": [],
+      "notes": "",
+      "businessType": "Standard"
+    },
+    "infrastructure": {
+      "domain": "Required",
+      "hosting": "Standard Cloud",
+      "maintenance": "Standard Delivery Warranty"
+    },
+    "pricing": {
+      "items": [
+        {
+          "description": "Business Growth Package (Standard Layout)",
+          "quantity": 1,
+          "rate": 5999,
+          "total": 5999
+        },
+        {
+          "description": "Custom Domain Registration (.com / .in) (Required)",
+          "quantity": 1,
+          "rate": 999,
+          "total": 999
+        },
+        {
+          "description": "High-Speed Cloud Hosting",
+          "quantity": 1,
+          "rate": 1999,
+          "total": 1999
+        }
+      ],
+      "subtotal": 8997,
+      "discount": 0,
+      "taxableAmount": 8997,
+      "taxEnabled": false,
+      "taxRate": 0,
+      "taxName": "GST",
+      "taxAmount": 0,
+      "total": 8997,
+      "amountPaid": 0,
+      "balance": 8997,
+      "paymentStatus": "PENDING"
+    },
+    "quotationId": null,
+    "invoiceId": null,
+    "kickoffDate": null,
+    "deliveryDate": null
+  },
+  {
     "orderId": "CSS-ORD-2026-000035",
     "accessToken": "4bb6d625e48c1bc7eb0df831eb1af48ce2fd",
     "enquiryId": "CSS-ENQ-2026-000019",
