@@ -40,6 +40,7 @@ const MIME_TYPES = {
   '.svg': 'image/svg+xml',
   '.ico': 'image/x-icon',
   '.webp': 'image/webp',
+  '.mp4': 'video/mp4',
   '.pdf': 'application/pdf',
   '.woff2': 'font/woff2',
   '.woff': 'font/woff',
@@ -166,7 +167,7 @@ const server = http.createServer(async (req, res) => {
       setSecurityHeaders(res);
       if (ext === '.html') {
         res.setHeader('Cache-Control', 'public, max-age=0, must-revalidate');
-      } else if (['.jpg', '.jpeg', '.png', '.webp', '.svg', '.ico', '.woff2'].includes(ext)) {
+      } else if (['.jpg', '.jpeg', '.png', '.webp', '.mp4', '.svg', '.ico', '.woff2'].includes(ext)) {
         res.setHeader('Cache-Control', 'public, max-age=31536000, immutable');
       }
 

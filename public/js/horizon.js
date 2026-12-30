@@ -23,11 +23,14 @@
   }
 
   /* ------------------------------------------------------------------------
-     1. OPTIONAL 1.8s CINEMATIC SUNRISE INTRO (Once per session)
+     1. OPTIONAL 1.8s CINEMATIC SUNRISE INTRO -> LOGO LIQUID WASH VIDEO
+        (Full 8s uncropped playback, skippable, once per session)
      ------------------------------------------------------------------------ */
   function initIntro() {
     var intro = document.getElementById("kkIntro");
-    if (!intro) return;
+    var wash = document.getElementById("kkLogoWash");
+    var washVideo = document.getElementById("kkLogoWashVideo");
+    if (!intro && !wash) return;
 
     var seen = false;
     try {
@@ -35,30 +38,93 @@
     } catch (e) {}
 
     if (prefersReducedMotion || seen) {
-      intro.remove();
+      if (intro) intro.remove();
+      if (wash) wash.remove();
       return;
     }
 
-    var dismissed = false;
-    var dismiss = function () {
-      if (dismissed) return;
-      dismissed = true;
-      intro.classList.add("kk-intro-hide");
+    var finished = false;
+    var introTimer = null;
+    var safetyTimer = null;
+
+    var markSeen = function () {
       try {
         sessionStorage.setItem(STORAGE_INTRO_KEY, "1");
       } catch (e) {}
-      setTimeout(function () {
-        if (intro && intro.parentNode) intro.parentNode.removeChild(intro);
-      }, 500);
     };
 
-    var skipBtn = intro.querySelector(".kk-intro-skip");
-    if (skipBtn) {
-      skipBtn.addEventListener("click", dismiss);
-    }
+    var finishAll = function () {
+      if (finished) return;
+      finished = true;
+      if (introTimer) clearTimeout(introTimer);
+      if (safetyTimer) clearTimeout(safetyTimer);
+      markSeen();
+      if (intro) intro.classList.add("kk-intro-hide");
+      if (wash) {
+        wash.classList.remove("kk-wash-active");
+        wash.classList.add("kk-wash-hide");
+      }
+      if (washVideo) {
+        try { washVideo.pause(); } catch (e) {}
+      }
+      document.removeEventListener("keydown", onKey);
+      setTimeout(function () {
+        if (intro && intro.parentNode) intro.parentNode.removeChild(intro);
+        if (wash && wash.parentNode) wash.parentNode.removeChild(wash);
+      }, 650);
+    };
 
-    // Automatically reveal homepage within 1.8 seconds
-    setTimeout(dismiss, 1800);
+    var startLogoWash = function () {
+      if (finished) return;
+      if (!wash || !washVideo) {
+        finishAll();
+        return;
+      }
+      wash.classList.add("kk-wash-active");
+      if (intro) {
+        intro.classList.add("kk-intro-hide");
+        setTimeout(function () {
+          if (intro && intro.parentNode) intro.parentNode.removeChild(intro);
+        }, 500);
+      }
+
+      washVideo.muted = true;
+      washVideo.playsInline = true;
+      washVideo.currentTime = 0;
+      washVideo.addEventListener("ended", finishAll, { once: true });
+      washVideo.addEventListener("error", finishAll, { once: true });
+
+      // Wait for full video to finish; only start safety timer once playback starts
+      safetyTimer = setTimeout(finishAll, 20000);
+      washVideo.addEventListener("playing", function () {
+        if (safetyTimer) clearTimeout(safetyTimer);
+        var fullMs = (isFinite(washVideo.duration) && washVideo.duration > 0
+          ? Math.ceil(washVideo.duration * 1000)
+          : 8000) + 1500;
+        safetyTimer = setTimeout(finishAll, fullMs);
+      }, { once: true });
+
+      var playPromise = washVideo.play();
+      if (playPromise && typeof playPromise.catch === "function") {
+        playPromise.catch(finishAll);
+      }
+    };
+
+    var onKey = function (e) {
+      if (e.key === "Escape") finishAll();
+    };
+    document.addEventListener("keydown", onKey);
+
+    var skipBtns = document.querySelectorAll(".kk-intro-skip");
+    skipBtns.forEach(function (btn) {
+      btn.addEventListener("click", finishAll);
+    });
+
+    if (intro) {
+      introTimer = setTimeout(startLogoWash, 1800);
+    } else {
+      startLogoWash();
+    }
   }
 
   /* ------------------------------------------------------------------------
